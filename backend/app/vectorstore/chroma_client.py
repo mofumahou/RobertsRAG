@@ -19,6 +19,7 @@ def store_chunks(embedded_chunks: list[EmbeddedChunk]
     except NotFoundError:
         pass
 
+    # Using HNSW index with cosine similarity since this is used by OpenAI
     collection = client.create_collection(
         name=CHROMA_COLLECTION,
         configuration={"hnsw": {"space": "cosine"}})

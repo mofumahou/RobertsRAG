@@ -3,7 +3,10 @@ from pathlib import Path
 from app.config import CURATED_DIR
 
 TABLE_RE = re.compile(r"<<<(table \d+ h-\d+)>>>")
-
+#
+#       IMPORTANT!!! Add terminal output and error handling
+#
+#
 # Goes through the cleaned chapters and replaces placeholders with their respective curated table files' text.
 def insert_curated_tables(chapters: list[dict]) -> list[dict]:
     for chapter in chapters:
